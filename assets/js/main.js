@@ -74,30 +74,39 @@ const revealObs = new IntersectionObserver((entries) => {
 }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
 $$(".reveal").forEach((el) => revealObs.observe(el));
 
-/* ── Count-up stats ── */
-const countObs = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    countObs.unobserve(e.target);
-    const el = e.target;
+/* ── Count-up stats ──
+   The HTML already holds the final values (crawlers, link previews, no-JS and
+   reduced motion all see real numbers). With motion allowed, each value resets
+   to zero and counts up once its card scrolls into view. */
+const counters = $$("[data-count]");
+if (!reduced && "IntersectionObserver" in window) {
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      countObs.unobserve(e.target);
+      const el = e.target;
+      const { to, fmt } = el._count;
+      const t0 = performance.now(), dur = 1800;
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 4);
+        el.innerHTML = fmt(to * eased);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.4 });
+  counters.forEach((el) => {
     const to = parseFloat(el.dataset.count);
     const dec = +(el.dataset.decimals || 0);
     const pre = el.dataset.prefix || "";
     const small = el.querySelector("small");
     const suffix = small ? small.outerHTML : el.dataset.suffix || "";
-    const fmt = (v) => pre + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suffix;
-    if (reduced) { el.innerHTML = fmt(to); return; }
-    const t0 = performance.now(), dur = 1800;
-    const tick = (t) => {
-      const p = Math.min(1, (t - t0) / dur);
-      const eased = 1 - Math.pow(1 - p, 4);
-      el.innerHTML = fmt(to * eased);
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+    el._count = { to, fmt: (v) => pre + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suffix };
+    el.innerHTML = el._count.fmt(0);
+    countObs.observe(el);
   });
-}, { threshold: 0.4 });
-$$("[data-count]").forEach((el) => countObs.observe(el));
+}
 
 /* draw sparkline when visible */
 $$(".draw").forEach((p) => {
@@ -148,7 +157,7 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   openModal(a.getAttribute("href").slice(1));
 });
-if (/^#(cs\d|vol\d)$/.test(location.hash)) openModal(location.hash.slice(1));
+if (/^#(cs\d+|vol\d)$/.test(location.hash)) openModal(location.hash.slice(1));
 
 /* ── Pointer effects (desktop only) ── */
 if (finePointer && !reduced) {
