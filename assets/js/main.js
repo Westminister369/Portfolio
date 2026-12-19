@@ -1,4 +1,4 @@
-import { TOOLS, logoHTML } from "./tools.js";
+import { TOOLS, logoHTML } from "./tools.js?v=20261219";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -157,7 +157,7 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   openModal(a.getAttribute("href").slice(1));
 });
-if (/^#(cs\d+|vol\d)$/.test(location.hash)) openModal(location.hash.slice(1));
+if (/^#(cs\d+|vol\d|proj\d)$/.test(location.hash)) openModal(location.hash.slice(1));
 
 /* ── Pointer effects (desktop only) ── */
 if (finePointer && !reduced) {

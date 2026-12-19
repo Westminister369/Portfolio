@@ -1,7 +1,7 @@
 // Single source of truth for tool logos (hero, marquee, toolbox).
 // `slug` → vector glyph from icons.js (drawn in `color`); `img` → official raster/SVG icon;
 // `mono` → lettered tile, for tools with no glyph in the icon set.
-import { ICONS } from "./icons.js";
+import { ICONS } from "./icons.js?v=20261219";
 
 export const TOOLS = [
   // AI

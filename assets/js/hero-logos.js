@@ -3,7 +3,7 @@
 // scroll. Plain DOM + GPU-composited transforms (no WebGL), so it stays smooth
 // on low-power laptops. Logos behind the headline/portrait are dimmed so the
 // copy stays readable.
-import { TOOLS, logoHTML } from "./tools.js";
+import { TOOLS, logoHTML } from "./tools.js?v=20261219";
 
 const hero = document.querySelector(".hero");
 const layer = document.getElementById("hero-logos");
