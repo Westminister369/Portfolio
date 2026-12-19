@@ -55,6 +55,7 @@ Then open http://localhost:8000.
 - **A new case study:** add a card in the Case studies section with `data-modal="csN"`, and a matching `<template id="tpl-csN">` at the end of the file.
 - **Tools:** add or remove entries in `assets/js/tools.js`. Use `slug` for an icon from `icons.js`, `img` for a logo file, or `mono` for a lettered tile.
 - **CV link:** two places, the hero button and the footer.
+- **Project screenshots:** each project card is a button with `data-modal="projN"`, and its popup lives in `<template id="tpl-projN">`. The card uses a 960px thumbnail; the popup uses the `-full` 1600px image in `assets/img/projects/`.
 
 ## Design rules
 
@@ -75,6 +76,8 @@ The look is deliberate. Changes should keep it:
 ## Deployment
 
 Pushing to `main` publishes the site to GitHub Pages through `.github/workflows/static.yml`.
+
+CSS and JavaScript are loaded with a version tag such as `style.css?v=20261219`, so browsers don't keep serving an old copy. After changing any CSS or JS file, update the tag to the current date in every place it appears: the stylesheet and script tags in `index.html`, and the `import` lines in `main.js`, `hero-logos.js` and `tools.js`.
 
 ## Credits
 

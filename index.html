@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Comfortaa:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/portrait-cutout.webp">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261219">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -513,20 +513,20 @@
       <p>Small tools I designed and built for my own work.</p>
     </header>
     <div class="projects">
-      <article class="card volume project reveal">
-        <figure class="project-shot"><img src="assets/img/projects/task-manager.webp" alt="Task manager dashboard: open, in-progress and overdue counts, a due timeline, a priority by urgency grid and weekly throughput" width="1280" height="789" loading="lazy" decoding="async"></figure>
+      <button class="card volume project reveal" data-modal="proj1" aria-label="Task manager app: open screenshot and details">
+        <span class="project-shot"><img src="assets/img/projects/task-manager.webp" alt="" width="960" height="592" loading="lazy" decoding="async"><span class="project-zoom">View screen <svg><use href="#i-arrow"/></svg></span></span>
         <span class="hand">proj. I</span>
         <h3>Task manager app</h3>
         <span class="meta">Self-built · React</span>
         <p>Board, task and workstream views, with dashboards for deadlines, priority, task age and activity.</p>
-      </article>
-      <article class="card volume project reveal" style="--d:.08s">
-        <figure class="project-shot"><img src="assets/img/projects/finance-ops.webp" alt="Personal finance dashboard: hidden balance, money in, spent, kept and runway cards, balance over time and spending by category" width="1280" height="789" loading="lazy" decoding="async"></figure>
+      </button>
+      <button class="card volume project reveal" style="--d:.08s" data-modal="proj2" aria-label="Personal finance operations app: open screenshot and details">
+        <span class="project-shot"><img src="assets/img/projects/finance-ops.webp" alt="" width="960" height="592" loading="lazy" decoding="async"><span class="project-zoom">View screen <svg><use href="#i-arrow"/></svg></span></span>
         <span class="hand">proj. II</span>
         <h3>Personal finance operations app</h3>
-        <span class="meta">Built · Self-built app</span>
+        <span class="meta">Self-built app</span>
         <p>Turns bank-statement PDFs into a categorised ledger, a review queue, recurring-payment views and spending analytics.</p>
-      </article>
+      </button>
       <article class="card volume project project--wide reveal" style="--d:.16s">
         <span class="hand">proj. III</span>
         <div>
@@ -655,6 +655,37 @@
 </dialog>
 
 <!-- Modal content: work volumes -->
+<template id="tpl-proj1">
+  <span class="eyebrow">Proj. I · Self-built · React</span>
+  <h2 id="modal-title">Task manager app</h2>
+  <p class="lede">A self-built React app with board, task and workstream views, and dashboards for deadlines, priority, task age and activity.</p>
+  <figure class="shot">
+    <a class="fig-zoom" href="assets/img/projects/task-manager-full.webp" target="_blank" rel="noopener"><img src="assets/img/projects/task-manager-full.webp" alt="Task manager home dashboard: open, in-progress, overdue and due-in-7-days counts, a due timeline, a priority by urgency grid and weekly throughput" width="1600" height="986" loading="lazy" decoding="async"></a>
+    <figcaption>Home dashboard. Task titles are blurred. Select the image to open it full size.</figcaption>
+  </figure>
+  <div class="vol-items">
+    <div><small>Overview</small><b>Status at a glance</b><p>Open, in-progress, overdue and due-in-7-days counts across active workstreams.</p></div>
+    <div><small>Deadlines</small><b>Due timeline</b><p>Open work grouped by deadline: overdue, this week, next week, later and no date. Select a group to filter.</p></div>
+    <div><small>Priority</small><b>Priority × urgency</b><p>A grid that shows where open work sits: do now, plan, clear soon or backlog.</p></div>
+    <div><small>Activity</small><b>Throughput</b><p>Tasks finished per week, kept even after done tasks are cleared.</p></div>
+  </div>
+  <p class="note">Views: board, task list, workstreams and dashboards.</p>
+</template>
+<template id="tpl-proj2">
+  <span class="eyebrow">Proj. II · Self-built app</span>
+  <h2 id="modal-title">Personal finance operations app</h2>
+  <p class="lede">A self-built app that turns bank-statement PDFs into a categorised ledger, a review queue, recurring-payment views and spending analytics.</p>
+  <figure class="shot">
+    <a class="fig-zoom" href="assets/img/projects/finance-ops-full.webp" target="_blank" rel="noopener"><img src="assets/img/projects/finance-ops-full.webp" alt="Personal finance overview: hidden balance, money in, spent, kept and runway cards, balance over time and spending by category" width="1600" height="986" loading="lazy" decoding="async"></a>
+    <figcaption>Overview screen. Balances and personal figures are hidden or blurred. Select the image to open it full size.</figcaption>
+  </figure>
+  <div class="vol-items">
+    <div><small>Import</small><b>Statements to ledger</b><p>Bank-statement PDFs become a categorised ledger, with a review queue for anything unclear.</p></div>
+    <div><small>Overview</small><b>Money at a glance</b><p>Money in, spent, kept and runway for the current cycle, with the balance hidden by default.</p></div>
+    <div><small>Trends</small><b>Balance over time</b><p>Balance across cycles, with salary and one-off purchases marked.</p></div>
+    <div><small>Spending</small><b>Where it went</b><p>Spending by category, plus recurring-payment views and spending pace.</p></div>
+  </div>
+</template>
 <template id="tpl-vol1">
   <span class="eyebrow">Vol. I · Content &amp; QA · UK · 2025–26</span>
   <h2 id="modal-title">Figmenta Ltd.</h2>
@@ -863,7 +894,7 @@
 </div>
 </template>
 
-<script src="assets/js/main.js" type="module"></script>
-<script src="assets/js/hero-logos.js" type="module"></script>
+<script src="assets/js/main.js?v=20261219" type="module"></script>
+<script src="assets/js/hero-logos.js?v=20261219" type="module"></script>
 </body>
 </html>
